@@ -1,0 +1,387 @@
+{
+  "7c580d8e878a4a59": {
+    "id": "7c580d8e878a4a59",
+    "original_filename": "swin.pdf",
+    "stored_filename": "69d811ad48b347d19b6233074741ea3f.pdf",
+    "format": "pdf",
+    "file_size": 1709768,
+    "status": "indexed",
+    "chunk_count": 43,
+    "metadata": {
+      "title": "--- Page 1 ---",
+      "summary": "Swin Transformer V2: Scaling Up Capacity and Resolution",
+      "category": "",
+      "subcategory": "",
+      "keywords": [
+        "size",
+        "vision",
+        "training",
+        "model",
+        "window",
+        "image",
+        "bias",
+        "learning",
+        "transformer",
+        "models"
+      ],
+      "tags": [
+        "size",
+        "vision",
+        "training",
+        "model",
+        "window"
+      ],
+      "topics": [
+        "size",
+        "vision",
+        "training"
+      ],
+      "domain": "",
+      "language": "en",
+      "entities": [],
+      "document_type": "document",
+      "source": "swin.pdf",
+      "creation_date": "",
+      "additional_attributes": {}
+    },
+    "upload_date": "2026-06-23T05:14:40.245032",
+    "processing_time_ms": 84023.51355552673,
+    "error_message": "",
+    "raw_text_preview": "--- Page 1 ---\nSwin Transformer V2: Scaling Up Capacity and Resolution\nZe Liu*\nHan Hu*\u2020\nYutong Lin\nZhuliang Yao\nZhenda Xie\nYixuan Wei\nJia Ning\nYue Cao\nZheng Zhang\nLi Dong\nFuru Wei\nBaining Guo\nMicrosoft Research Asia\n{v-zeliu1,hanhu,t-yutonglin,t-zhuyao,t-zhxie,t-yixuanwei,v-jianing}@microsoft.com\n{yuecao,zhez,lidong1,fuwei,bainguo}@microsoft.com\nAbstract\nLarge-scale NLP models have been shown to signi\ufb01-\ncantly improve the performance on language tasks with\nno signs of saturation.\nThey also demon...",
+    "has_tabular_data": true,
+    "tables": [
+      {
+        "headers": [
+          "method",
+          "ImageNet*",
+          "ImageNet\u2020",
+          "",
+          "",
+          "",
+          "COCO",
+          "",
+          "ADE20k",
+          "",
+          ""
+        ],
+        "rows": [
+          [
+            "",
+            "W8, I256\ntop-1 acc",
+            "W12, I384\ntop-1 acc",
+            "W16, I512\ntop-1 acc",
+            "W20, I640\ntop-1 acc",
+            "W24, I768\ntop-1 acc",
+            "W16\nAPbox",
+            "W32\nAPbox",
+            "W16\nmIoU",
+            "W20\nmIoU",
+            "W32\nmIoU"
+          ],
+          [
+            "Parameterized position bias [46]",
+            "81.7",
+            "79.4/82.7",
+            "77.2/83.0",
+            "73.2/83.2",
+            "68.7/83.2",
+            "50.8",
+            "50.9",
+            "45.5",
+            "45.8",
+            "44.5"
+          ],
+          [
+            "Linear-Spaced CPB",
+            "81.7\n(+0.0)",
+            "82.0/82.9\n(+2.6/+0.2)",
+            "81.2/83.3\n(+4.0/+0.3)",
+            "79.8/83.6\n(+6.6/+0.4)",
+            "77.6/83.7\n(+8.9/+0.5)",
+            "50.9\n(+0.1)",
+            "51.7\n(+0.8)",
+            "47.0\n(+1.5)",
+            "47.4\n(+1.6)",
+            "47.2\n(+2.7)"
+          ],
+          [
+            "Log-Spaced CPB",
+            "81.8\n(+0.1)",
+            "82.4/83.2\n(+3.0/+0.5)",
+            "81.7/83.8\n(+4.5/+0.8)",
+            "80.4/84.0\n(+7.2/+0.8)",
+            "79.1/84.2\n(+10.4/+1.0)",
+            "51.1\n(+0.3)",
+            "51.8\n(+0.9)",
+            "47.0\n(+1.5)",
+            "47.7\n(+1.9)",
+            "47.8\n(+3.3)"
+          ]
+        ],
+        "caption": "Page 4"
+      },
+      {
+        "headers": [
+          "Method",
+          "train test\nI(W) size I(W) size",
+          "mini-val (AP)\nbox mask",
+          "test-dev (AP)\nbox mask"
+        ],
+        "rows": [
+          [
+            "CopyPaste [25]\nSwinV1-L [46]\nYOLOR [66]\nCBNet [43]\nDyHead [16]\nSoftTeacher [74]",
+            "1280(-) 1280(-)\n800(7) ms(7)\n1280(-) 1280(-)\n1400(7) ms(7)\n1200(-) ms(-)\n1280(12) ms(12)",
+            "57.0 48.9\n58.0 50.4\n- -\n59.6 51.8\n60.3 -\n60.7 52.5",
+            "57.3 49.1\n58.7 51.1\n57.3 -\n60.1 52.3\n60.6 -\n61.3 53.0"
+          ],
+          [
+            "SwinV2-L\n(HTC++)",
+            "1100(32)\n1536(32) 1100 (48)\nms (48)",
+            "58.8 51.1\n58.9 51.2\n60.2 52.1",
+            "- -\n- -\n60.8 52.7"
+          ],
+          [
+            "SwinV2-G\n(HTC++)",
+            "1100(32)\n1536(32) 1100 (48)\nms (48)",
+            "61.7 53.3\n61.9 53.4\n62.5 53.7",
+            "- -\n- -\n63.1 54.4"
+          ]
+        ],
+        "caption": "Page 7"
+      },
+      {
+        "headers": [
+          "Method",
+          "train I(W) size test I(W) size views top-1"
+        ],
+        "rows": [
+          [
+            "ViViT [2]\nSwinV1-L [47]\nTokenLearner [57]",
+            "-(-) -(-) 4\u00d73 84.8\n480(12)2\u00d716(8) 480(12)2\u00d716(8) 10\u00d75 84.9\n256(8)2\u00d764(64) 256(8)2\u00d764(64) 4\u00d73 85.4"
+          ],
+          [
+            "Video-SwinV2-G",
+            "320(20)2\u00d78(8) 1\u00d71 83.2\n320(20)2\u00d78(8) 384(24)2\u00d78(8) 1\u00d71 83.4\n384(24)2\u00d78(8) 4\u00d75 86.8"
+          ]
+        ],
+        "caption": "Page 7"
+      },
+      {
+        "headers": [
+          "Method",
+          "train I(W) size test I(W) size",
+          "mIoU"
+        ],
+        "rows": [
+          [
+            "SwinV1-L [46]\nFocal-L [75]\nCSwin-L [21]\nMaskFormer [13]\nFaPN [33]\nBEiT [4]",
+            "640(7) 640(7)\n640(40) 640(40)\n640(40) 640(40)\n640(7) 640(7)\n640(7) 640(7)\n640(40) 640(40)",
+            "53.5*\n55.4*\n55.7*\n55.6*\n56.7*\n58.4*"
+          ],
+          [
+            "SwinV2-L\n(UperNet)",
+            "640(40) 640(40)",
+            "55.9*"
+          ],
+          [
+            "SwinV2-G\n(UperNet)",
+            "640(40)\n640(40) 896 (56)\n896 (56)",
+            "59.1\n59.3\n59.9*"
+          ]
+        ],
+        "caption": "Page 7"
+      },
+      {
+        "headers": [
+          "Backbone",
+          "res-post-norm",
+          "scaled cosine\nattention",
+          "ImageNet\ntop-1 acc"
+        ],
+        "rows": [
+          [
+            "Swin-T",
+            "\u2713\n\u2713",
+            "\u2713",
+            "81.5\n81.6\n81.7"
+          ],
+          [
+            "Swin-S",
+            "\u2713\n\u2713",
+            "\u2713",
+            "83.2\n83.3\n83.6"
+          ],
+          [
+            "Swin-B",
+            "\u2713\n\u2713",
+            "\u2713",
+            "83.6\n83.8\n84.1"
+          ],
+          [
+            "ViT-B",
+            "\u2713",
+            "\u2713",
+            "82.2\n82.6"
+          ]
+        ],
+        "caption": "Page 8"
+      },
+      {
+        "headers": [
+          "Backbone",
+          "L-CPB",
+          "ImageNet*",
+          "ImageNet\u2020",
+          ""
+        ],
+        "rows": [
+          [
+            "",
+            "",
+            "W8, I256",
+            "W12, I384",
+            "W16, I512"
+          ],
+          [
+            "SwinV2-S",
+            "\u2713",
+            "83.7\n83.7",
+            "81.8/84.5\n84.1/84.8",
+            "79.4/84.9\n82.9/85.4"
+          ],
+          [
+            "SwinV2-B",
+            "\u2713",
+            "84.1\n84.2",
+            "82.9/85.0\n84.5/85.1",
+            "81.0/85.3\n83.8/85.6"
+          ]
+        ],
+        "caption": "Page 8"
+      },
+      {
+        "headers": [
+          "Backbone",
+          "pre-norm",
+          "sandwich [20]",
+          "post-norm [65]",
+          "our"
+        ],
+        "rows": [
+          [
+            "Swin-S\nSwin-B",
+            "83.2\n83.6",
+            "82.6\n-",
+            "83.3\n83.6",
+            "83.6\n84.1"
+          ]
+        ],
+        "caption": "Page 8"
+      }
+    ]
+  },
+  "b756d0eb5c3b4a8f": {
+    "id": "b756d0eb5c3b4a8f",
+    "original_filename": "sample_article.md",
+    "stored_filename": "b4db12c0337847a3820afa10c1f3b728.md",
+    "format": "md",
+    "file_size": 2809,
+    "status": "indexed",
+    "chunk_count": 8,
+    "metadata": {
+      "title": "Understanding Retrieval-Augmented Generation (RAG)",
+      "summary": "Retrieval-Augmented Generation (RAG) is a powerful technique that combines the strengths of retrieval-based and generation-based approaches in natural language processing. By augmenting large language models with external knowledge sources, RAG systems can produce more accurate, factual, and cont...",
+      "category": "",
+      "subcategory": "",
+      "keywords": [
+        "retrieval",
+        "generation",
+        "chunks",
+        "text",
+        "retrieved",
+        "based",
+        "language",
+        "models",
+        "knowledge",
+        "sources"
+      ],
+      "tags": [
+        "retrieval",
+        "generation",
+        "chunks",
+        "text",
+        "retrieved"
+      ],
+      "topics": [
+        "retrieval",
+        "generation",
+        "chunks"
+      ],
+      "domain": "",
+      "language": "en",
+      "entities": [],
+      "document_type": "document",
+      "source": "sample_article.md",
+      "creation_date": "",
+      "additional_attributes": {}
+    },
+    "upload_date": "2026-06-23T05:42:36.387772",
+    "processing_time_ms": 95692.8768157959,
+    "error_message": "",
+    "raw_text_preview": "# Understanding Retrieval-Augmented Generation (RAG)\n\n## Introduction\n\nRetrieval-Augmented Generation (RAG) is a powerful technique that combines the strengths of retrieval-based and generation-based approaches in natural language processing. By augmenting large language models with external knowledge sources, RAG systems can produce more accurate, factual, and contextually relevant responses.\n\n## How RAG Works\n\nThe RAG architecture consists of several key components:\n\n### 1. Document Ingestion\n...",
+    "has_tabular_data": false,
+    "tables": []
+  },
+  "8deac1f5dbf943a7": {
+    "id": "8deac1f5dbf943a7",
+    "original_filename": "LIGHTS OUT.pdf",
+    "stored_filename": "bd13e262a6e94dcabf2aa3b7b4092877.pdf",
+    "format": "pdf",
+    "file_size": 4245208,
+    "status": "indexed",
+    "chunk_count": 566,
+    "metadata": {
+      "title": "--- Page 1 ---",
+      "summary": "All rights reserved. No part of this publication may be reproduced, distributed, or transmitted in any form or",
+      "category": "",
+      "subcategory": "",
+      "keywords": [
+        "like",
+        "said",
+        "back",
+        "just",
+        "josh",
+        "over",
+        "didn",
+        "time",
+        "page",
+        "down"
+      ],
+      "tags": [
+        "like",
+        "said",
+        "back",
+        "just",
+        "josh"
+      ],
+      "topics": [
+        "like",
+        "said",
+        "back"
+      ],
+      "domain": "",
+      "language": "en",
+      "entities": [],
+      "document_type": "document",
+      "source": "LIGHTS OUT.pdf",
+      "creation_date": "",
+      "additional_attributes": {}
+    },
+    "upload_date": "2026-07-10T11:10:35.984405",
+    "processing_time_ms": 938499.5229244232,
+    "error_message": "",
+    "raw_text_preview": "--- Page 1 ---\n1\n\n--- Page 2 ---\n2\n\n--- Page 3 ---\nCopyright \u00a9 2024 by Navessa Allen\nAll rights reserved. No part of this publication may be reproduced, distributed, or transmitted in any form or\nby any means, including photocopying, recording, or other electronic or mechanical methods, without the\nprior written permission of the author, except in the case of brief quotations embodied in critical reviews\nand certain other noncommercial uses permitted by copyright law.\nThis is a work of fiction. ...",
+    "has_tabular_data": false,
+    "tables": []
+  }
+}

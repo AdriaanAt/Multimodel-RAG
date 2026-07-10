@@ -1,0 +1,10 @@
+{
+  "active_provider": "gemini",
+  "active_model": "gemini-2.5-flash",
+  "providers": {
+    "gemini": {
+      "api_key": "AQ.Ab8RN6JsoW9iWGHvd9wzNbl5dH_qZNwTCeLFJyVf5eM5FROaUw",
+      "model": "gemini-2.5-flash"
+    }
+  }
+}

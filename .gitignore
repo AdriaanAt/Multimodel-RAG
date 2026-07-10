@@ -1,0 +1,47 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+dist/
+build/
+.eggs/
+venv/
+env/
+.venv/
+
+# Node.js
+node_modules/
+.next/
+out/
+
+# Environment
+.env
+.env.local
+.env.production
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+logs/
+*.log
+
+# Data
+backend/data/uploads/*
+backend/data/metadata/*
+backend/data/cache/*
+!backend/data/uploads/.gitkeep
+!backend/data/metadata/.gitkeep
+!backend/data/cache/.gitkeep
+
+# Docker
+docker-compose.override.yml
