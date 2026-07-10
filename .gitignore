@@ -36,9 +36,9 @@ logs/
 *.log
 
 # Data
-backend/data/uploads/*
-backend/data/metadata/*
-backend/data/cache/*
+# backend/data/uploads/*
+# backend/data/metadata/*
+# backend/data/cache/*
 !backend/data/uploads/.gitkeep
 !backend/data/metadata/.gitkeep
 !backend/data/cache/.gitkeep
@@ -47,6 +47,6 @@ backend/data/cache/*
 docker-compose.override.yml
 
 # Qdrant Database & Local Data
-qudrant/
-backend/data/documents.json
-backend/data/providers.json
+# qudrant/
+# backend/data/documents.json
+# backend/data/providers.json
