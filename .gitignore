@@ -45,3 +45,8 @@ backend/data/cache/*
 
 # Docker
 docker-compose.override.yml
+
+# Qdrant Database & Local Data
+qudrant/
+backend/data/documents.json
+backend/data/providers.json
