@@ -90,24 +90,24 @@ try {
 } catch {}
 
 if (-not $webuiRunning) {
-    $owuiPython = "$OPENWEBUI_VENV\Scripts\python.exe"
-    if (Test-Path $owuiPython) {
+    $owuiExe = "$OPENWEBUI_VENV\Scripts\open-webui.exe"
+    if (Test-Path $owuiExe) {
         Write-Step "Starting Open WebUI..."
         $webuiLog = "$LOG_DIR\open-webui.log"
         $env:OLLAMA_BASE_URL = "http://localhost:11434"
         $env:WEBUI_AUTH       = "False"
-        $env:PORT             = "8080"
-        $env:HOST             = "0.0.0.0"
-        Start-Process -FilePath $owuiPython `
-            -ArgumentList "-m", "open_webui", "serve", "--host", "0.0.0.0", "--port", "8080" `
+        Start-Process -FilePath $owuiExe `
+            -ArgumentList "serve", "--host", "0.0.0.0", "--port", "8080" `
             -RedirectStandardOutput $webuiLog `
             -RedirectStandardError  "$webuiLog.err" `
             -WindowStyle Hidden
         Write-OK "Open WebUI starting — log: $webuiLog"
         Write-OK "URL: http://10.0.0.8:8080  (allow ~30s for first launch)"
     } else {
-        Write-Warn "Open WebUI venv not found at $OPENWEBUI_VENV"
-        Write-Warn "Install with:  uv venv $OPENWEBUI_VENV --python 3.12 && uv pip install open-webui --python $owuiPython"
+        Write-Warn "Open WebUI not found at $owuiExe"
+        Write-Warn "Install with:"
+        Write-Warn "  uv venv $OPENWEBUI_VENV --python 3.12"
+        Write-Warn "  uv pip install open-webui --python `"$OPENWEBUI_VENV\Scripts\python.exe`""
     }
 }
 
