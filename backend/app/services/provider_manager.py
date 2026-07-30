@@ -35,8 +35,8 @@ class ProviderManager:
         """Create the config file with defaults if it doesn't exist."""
         if not self.config_file.exists():
             self._write_raw({
-                "active_provider": ProviderType.GROQ.value,
-                "active_model": "",
+                "active_provider": ProviderType.LMSTUDIO.value,
+                "active_model": "google/gemma-4-e4b",
                 "providers": {},
             })
 
@@ -105,6 +105,8 @@ class ProviderManager:
 
     def get_api_key(self, provider: str) -> str:
         """Get the API key for a provider."""
+        if provider in (ProviderType.LMSTUDIO.value, ProviderType.OLLAMA.value):
+            return "ollama"  # Local providers accept any non-empty string
         data = self._read_raw()
         config = self._get_provider_config(data, provider)
         if not config.api_key and provider == ProviderType.GROQ.value:
@@ -140,12 +142,15 @@ class ProviderManager:
     def get_active_provider(self) -> tuple[str, str, str]:
         """Returns (provider_name, api_key, model) for the active provider."""
         data = self._read_raw()
-        active_provider = data.get("active_provider", ProviderType.GROQ.value)
+        active_provider = data.get("active_provider", ProviderType.LMSTUDIO.value)
         config = self._get_provider_config(data, active_provider)
         active_model = data.get("active_model") or config.model
 
-        if not config.api_key and active_provider == ProviderType.GROQ.value:
-            config.api_key = self.settings.groq_api_key
+        if not config.api_key:
+            if active_provider == ProviderType.GROQ.value:
+                config.api_key = self.settings.groq_api_key
+            elif active_provider in (ProviderType.LMSTUDIO.value, ProviderType.OLLAMA.value):
+                config.api_key = "ollama"
 
         return active_provider, config.api_key, active_model
 
