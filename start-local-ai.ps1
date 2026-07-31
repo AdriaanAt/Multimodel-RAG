@@ -12,9 +12,17 @@
 
     All services bind 0.0.0.0 so they are reachable from the tablet (10.0.0.17).
 
+    Services started:
+      - Ollama          http://10.0.0.8:11434
+      - Qdrant          http://10.0.0.8:6333
+      - Open WebUI      http://10.0.0.8:8080
+      - RAG backend     http://10.0.0.8:8000
+      - Mosquitto MQTT  mqtt://10.0.0.8:1883  ws://10.0.0.8:9001
+
 .NOTES
     Run once after install; Windows Task Scheduler can call this at logon.
     To add a new Ollama model:  ollama pull <model-name>
+    Mosquitto installer: C:\Users\Adriaan\AppData\Local\Temp\mosquitto-setup.exe (run as admin)
 #>
 
 Set-StrictMode -Version Latest
@@ -95,7 +103,9 @@ if (-not $webuiRunning) {
         Write-Step "Starting Open WebUI..."
         $webuiLog = "$LOG_DIR\open-webui.log"
         $env:OLLAMA_BASE_URL = "http://localhost:11434"
-        $env:WEBUI_AUTH       = "False"
+        # Keep authentication enabled so named user accounts can be created and used across devices.
+        $env:WEBUI_AUTH       = "True"
+        $env:ENABLE_SIGNUP    = "True"
         Start-Process -FilePath $owuiExe `
             -ArgumentList "serve", "--host", "0.0.0.0", "--port", "8080" `
             -RedirectStandardOutput $webuiLog `
@@ -149,6 +159,35 @@ if (-not $ragRunning) {
     }
 }
 
+# ── 5. Mosquitto MQTT Broker ──────────────────────────────────────────────────
+Write-Step "Checking Mosquitto MQTT broker..."
+$mosquittoRunning = $false
+try {
+    $tcpTest = New-Object System.Net.Sockets.TcpClient
+    $tcpTest.Connect("127.0.0.1", 1883)
+    $tcpTest.Close()
+    Write-OK "Mosquitto is already running on port 1883"
+    $mosquittoRunning = $true
+} catch {}
+
+if (-not $mosquittoRunning) {
+    $mosquittoExe = "C:\Program Files\mosquitto\mosquitto.exe"
+    $mosquittoConf = "C:\tools\mosquitto\mosquitto.conf"
+    if (Test-Path $mosquittoExe) {
+        Write-Step "Starting Mosquitto..."
+        $mqttLog = "$LOG_DIR\mosquitto.log"
+        Start-Process -FilePath $mosquittoExe `
+            -ArgumentList "-c", $mosquittoConf `
+            -RedirectStandardOutput $mqttLog `
+            -RedirectStandardError  "$mqttLog.err" `
+            -WindowStyle Hidden
+        Start-Sleep -Seconds 3
+        Write-OK "Mosquitto started — MQTT port 1883, WebSocket 9001 — log: $mqttLog"
+    } else {
+        Write-Warn "mosquitto.exe not found — install from $env:TEMP\mosquitto-setup.exe (run as admin)"
+    }
+}
+
 # ── Summary ───────────────────────────────────────────────────────────────────
 Write-Host ""
 Write-Host "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━" -ForegroundColor White
@@ -158,6 +197,7 @@ Write-Host "  Ollama API     http://10.0.0.8:11434"
 Write-Host "  Qdrant         http://10.0.0.8:6333"
 Write-Host "  Open WebUI     http://10.0.0.8:8080   (tablet: open this)"
 Write-Host "  RAG Backend    http://10.0.0.8:8000"
+Write-Host "  MQTT Broker    mqtt://10.0.0.8:1883  ws://10.0.0.8:9001"
 Write-Host ""
 Write-Host "  Add a model:   ollama pull <name>"
 Write-Host "  Useful models already pulled: llama3.2, qwen2.5:3b, gemma4"
