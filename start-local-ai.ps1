@@ -9,15 +9,10 @@
       - Qdrant          http://10.0.0.8:6333
       - Open WebUI      http://10.0.0.8:8080
       - RAG backend     http://10.0.0.8:8000
+      - Mosquitto MQTT  mqtt://10.0.0.8:1883  ws://10.0.0.8:9001
+      - ComfyUI         http://10.0.0.8:8188
 
     All services bind 0.0.0.0 so they are reachable from the tablet (10.0.0.17).
-
-    Services started:
-      - Ollama          http://10.0.0.8:11434
-      - Qdrant          http://10.0.0.8:6333
-      - Open WebUI      http://10.0.0.8:8080
-      - RAG backend     http://10.0.0.8:8000
-      - Mosquitto MQTT  mqtt://10.0.0.8:1883  ws://10.0.0.8:9001
 
 .NOTES
     Run once after install; Windows Task Scheduler can call this at logon.
@@ -131,7 +126,8 @@ try {
 } catch {}
 
 if (-not $ragRunning) {
-    if (Test-Path "$BACKEND_DIR\main.py") {
+    # Entry point is app/main.py — must run as module from $BACKEND_DIR
+    if (Test-Path "$BACKEND_DIR\app\main.py") {
         Write-Step "Starting RAG backend..."
         $ragLog = "$LOG_DIR\rag-backend.log"
         # Use the backend's own venv if it exists, otherwise fall back to system python
@@ -145,7 +141,7 @@ if (-not $ragRunning) {
 
         if ($backendPython) {
             Start-Process -FilePath $backendPython `
-                -ArgumentList "-m", "uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000" `
+                -ArgumentList "-m", "uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000" `
                 -WorkingDirectory $BACKEND_DIR `
                 -RedirectStandardOutput $ragLog `
                 -RedirectStandardError  "$ragLog.err" `
@@ -155,11 +151,11 @@ if (-not $ragRunning) {
             Write-Warn "Could not find Python for RAG backend"
         }
     } else {
-        Write-Warn "RAG backend not found at $BACKEND_DIR"
+        Write-Warn "RAG backend not found at $BACKEND_DIR\app\main.py"
     }
 }
 
-# ── 5. Mosquitto MQTT Broker ──────────────────────────────────────────────────
+# ── 5. Mosquitto MQTT Broker ───────────────────────────────────────────────────
 Write-Step "Checking Mosquitto MQTT broker..."
 $mosquittoRunning = $false
 try {
@@ -188,6 +184,42 @@ if (-not $mosquittoRunning) {
     }
 }
 
+# ── 6. ComfyUI ────────────────────────────────────────────────────────────────
+Write-Step "Checking ComfyUI..."
+$comfyRunning = $false
+try {
+    $null = Invoke-RestMethod "http://127.0.0.1:8188/system_stats" -TimeoutSec 3 -ErrorAction Stop
+    Write-OK "ComfyUI is already running on port 8188"
+    $comfyRunning = $true
+} catch {}
+
+if (-not $comfyRunning) {
+    # Detect common ComfyUI install locations
+    $comfyPaths = @(
+        "C:\ComfyUI\main.py",
+        "C:\tools\ComfyUI\main.py",
+        "$env:USERPROFILE\ComfyUI\main.py",
+        "G:\ComfyUI\main.py"
+    )
+    $comfyMainPy = $comfyPaths | Where-Object { Test-Path $_ } | Select-Object -First 1
+    if ($comfyMainPy) {
+        $comfyDir = Split-Path $comfyMainPy
+        $comfyLog = "$LOG_DIR\comfyui.log"
+        $comfyPy = (Get-Command python -ErrorAction SilentlyContinue)?.Source
+        Write-Step "Starting ComfyUI from $comfyDir..."
+        Start-Process -FilePath $comfyPy `
+            -ArgumentList "main.py", "--listen", "0.0.0.0", "--port", "8188", "--cpu" `
+            -WorkingDirectory $comfyDir `
+            -RedirectStandardOutput $comfyLog `
+            -RedirectStandardError  "$comfyLog.err" `
+            -WindowStyle Hidden
+        Write-OK "ComfyUI starting — log: $comfyLog"
+    } else {
+        Write-Warn "ComfyUI main.py not found in common locations. Start manually if needed."
+        Write-Warn "Expected paths checked: $($comfyPaths -join ', ')"
+    }
+}
+
 # ── Summary ───────────────────────────────────────────────────────────────────
 Write-Host ""
 Write-Host "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━" -ForegroundColor White
@@ -198,6 +230,7 @@ Write-Host "  Qdrant         http://10.0.0.8:6333"
 Write-Host "  Open WebUI     http://10.0.0.8:8080   (tablet: open this)"
 Write-Host "  RAG Backend    http://10.0.0.8:8000"
 Write-Host "  MQTT Broker    mqtt://10.0.0.8:1883  ws://10.0.0.8:9001"
+Write-Host "  ComfyUI        http://10.0.0.8:8188"
 Write-Host ""
 Write-Host "  Add a model:   ollama pull <name>"
 Write-Host "  Useful models already pulled: llama3.2, qwen2.5:3b, gemma4"
