@@ -236,6 +236,136 @@ class AnthropicProvider(BaseLLMProvider):
         logger.info("Anthropic streaming complete in %.1f ms", elapsed)
 
 
+class OllamaProvider(BaseLLMProvider):
+    """Ollama local LLM provider via its OpenAI-compatible /v1 API."""
+
+    def __init__(self, base_url: str):
+        from openai import AsyncOpenAI
+        self.client = AsyncOpenAI(base_url=f"{base_url}/v1", api_key="ollama")
+        self._base_url = base_url
+
+    async def generate(
+        self,
+        prompt: str,
+        system_message: str,
+        max_tokens: int,
+        temperature: float,
+        model: str,
+    ) -> tuple[str, dict]:
+        start = time.time()
+        completion = await self.client.chat.completions.create(
+            messages=[
+                {"role": "system", "content": system_message},
+                {"role": "user", "content": prompt},
+            ],
+            model=model,
+            max_tokens=max_tokens,
+            temperature=temperature,
+        )
+        elapsed = (time.time() - start) * 1000
+        text = completion.choices[0].message.content or ""
+        usage = completion.usage
+        usage_info = {
+            "prompt_tokens": usage.prompt_tokens if usage else 0,
+            "completion_tokens": usage.completion_tokens if usage else 0,
+            "total_tokens": usage.total_tokens if usage else 0,
+            "llm_time_ms": elapsed,
+            "model": model,
+        }
+        logger.info("Ollama: %d tokens in %.1f ms", usage_info["total_tokens"], elapsed)
+        return text, usage_info
+
+    async def generate_stream(
+        self,
+        prompt: str,
+        system_message: str,
+        max_tokens: int,
+        temperature: float,
+        model: str,
+    ) -> AsyncGenerator[str, None]:
+        start = time.time()
+        stream = await self.client.chat.completions.create(
+            messages=[
+                {"role": "system", "content": system_message},
+                {"role": "user", "content": prompt},
+            ],
+            model=model,
+            max_tokens=max_tokens,
+            temperature=temperature,
+            stream=True,
+        )
+        async for chunk in stream:
+            if chunk.choices and chunk.choices[0].delta.content:
+                yield chunk.choices[0].delta.content
+        elapsed = (time.time() - start) * 1000
+        logger.info("Ollama streaming complete in %.1f ms", elapsed)
+
+
+class LMStudioProvider(BaseLLMProvider):
+    """LM Studio local LLM provider (OpenAI-compatible API)."""
+
+    def __init__(self, base_url: str):
+        from openai import AsyncOpenAI
+        # LM Studio accepts any non-empty string as the API key
+        self.client = AsyncOpenAI(base_url=base_url, api_key="lm-studio")
+
+    async def generate(
+        self,
+        prompt: str,
+        system_message: str,
+        max_tokens: int,
+        temperature: float,
+        model: str,
+    ) -> tuple[str, dict]:
+        start = time.time()
+        completion = await self.client.chat.completions.create(
+            messages=[
+                {"role": "system", "content": system_message},
+                {"role": "user", "content": prompt},
+            ],
+            model=model,
+            max_tokens=max_tokens,
+            temperature=temperature,
+        )
+        elapsed = (time.time() - start) * 1000
+        text = completion.choices[0].message.content or ""
+        usage = completion.usage
+        usage_info = {
+            "prompt_tokens": usage.prompt_tokens if usage else 0,
+            "completion_tokens": usage.completion_tokens if usage else 0,
+            "total_tokens": usage.total_tokens if usage else 0,
+            "llm_time_ms": elapsed,
+            "model": model,
+        }
+        logger.info("LM Studio: %d tokens in %.1f ms", usage_info["total_tokens"], elapsed)
+        return text, usage_info
+
+    async def generate_stream(
+        self,
+        prompt: str,
+        system_message: str,
+        max_tokens: int,
+        temperature: float,
+        model: str,
+    ) -> AsyncGenerator[str, None]:
+        start = time.time()
+        stream = await self.client.chat.completions.create(
+            messages=[
+                {"role": "system", "content": system_message},
+                {"role": "user", "content": prompt},
+            ],
+            model=model,
+            max_tokens=max_tokens,
+            temperature=temperature,
+            stream=True,
+        )
+        async for chunk in stream:
+            if chunk.choices and chunk.choices[0].delta.content:
+                yield chunk.choices[0].delta.content
+        elapsed = (time.time() - start) * 1000
+        logger.info("LM Studio streaming complete in %.1f ms", elapsed)
+
+
 class GeminiProvider(BaseLLMProvider):
     """Google Gemini LLM provider."""
 
@@ -327,6 +457,10 @@ class LLMService:
                 self._providers[cache_key] = AnthropicProvider(api_key)
             elif provider_name == ProviderType.GEMINI.value:
                 self._providers[cache_key] = GeminiProvider(api_key)
+            elif provider_name == ProviderType.LMSTUDIO.value:
+                self._providers[cache_key] = LMStudioProvider(self.settings.lmstudio_base_url)
+            elif provider_name == ProviderType.OLLAMA.value:
+                self._providers[cache_key] = OllamaProvider(self.settings.ollama_base_url)
             else:
                 raise ValueError(f"Unknown provider: {provider_name}")
         return self._providers[cache_key]

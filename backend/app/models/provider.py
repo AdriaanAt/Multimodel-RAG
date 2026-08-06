@@ -10,6 +10,8 @@ class ProviderType(str, Enum):
     OPENAI = "openai"
     ANTHROPIC = "anthropic"
     GEMINI = "gemini"
+    LMSTUDIO = "lmstudio"
+    OLLAMA = "ollama"
 
 
 PROVIDER_MODELS: dict[str, list[str]] = {
@@ -36,6 +38,20 @@ PROVIDER_MODELS: dict[str, list[str]] = {
         "gemini-2.0-flash",
         "gemini-2.0-flash-lite",
     ],
+    ProviderType.LMSTUDIO.value: [
+        "google/gemma-4-e4b",
+        "qwen3.6-35b-a3b-uncensored-genesis-hermes-v5",
+        "nvidia/nemotron-3-nano-omni",
+        "google/functiongemma-270m",
+    ],
+    ProviderType.OLLAMA.value: [
+        "llama3.2:latest",
+        "qwen2.5:3b",
+        "gemma4:latest",
+        "qwen3.6:latest",
+        "qwen2.5:32b",
+        "llama3:latest",
+    ],
 }
 
 
@@ -44,6 +60,8 @@ PROVIDER_LABELS: dict[str, str] = {
     ProviderType.OPENAI.value: "OpenAI",
     ProviderType.ANTHROPIC.value: "Anthropic",
     ProviderType.GEMINI.value: "Google Gemini",
+    ProviderType.LMSTUDIO.value: "LM Studio (Local)",
+    ProviderType.OLLAMA.value: "Ollama (Local)",
 }
 
 
